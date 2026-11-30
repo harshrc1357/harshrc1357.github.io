@@ -103,11 +103,6 @@ em { font-style: normal; background: linear-gradient(100deg, var(--violet), var(
 }
 .portrait-frame { position: relative; width: 340px; height: 425px; border-radius: 28px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 28px 70px rgba(0, 0, 0, .55); }
 .portrait-image { display: block; object-fit: cover; object-position: center; }
-.credential-card { position: absolute; bottom: 6%; left: 0; z-index: 2; display: flex; align-items: center; gap: .7rem; padding: .75rem .95rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(12, 14, 28, .85); backdrop-filter: blur(12px); box-shadow: 0 16px 30px rgba(0, 0, 0, .28); }
-.credential-card > span { padding: .45rem .5rem; border: 1px solid rgba(101, 214, 255, .35); border-radius: 6px; color: var(--cyan); font: max(var(--fs-label), var(--fs-min)) var(--mono); }
-.credential-card b, .credential-card small { display: block; }
-.credential-card b { font-size: max(var(--fs-meta), var(--fs-min)); }
-.credential-card small { margin-top: .15rem; color: var(--muted); font-size: max(var(--fs-label), var(--fs-min)); }
 .hero-name { font-size: var(--fs-lead); font-weight: 600; color: var(--ink); margin: 1.4rem 0 0; }
 .hero-name span { color: var(--muted); font-weight: 500; }
 .hero-intro { max-width: 40rem; color: var(--body); font-size: var(--fs-lead); line-height: 1.75; margin: 0; }
@@ -453,7 +448,6 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
   .portrait-glow { width: 290px; height: 350px; }
   .portrait-glow::before, .portrait-glow::after { filter: blur(30px); }
   .portrait-frame { width: 240px; height: 300px; }
-  .credential-card { left: 50%; bottom: 0; transform: translateX(-75%); white-space: nowrap; }
   .nav { flex-wrap: wrap; row-gap: .25rem; padding: .45rem .45rem .45rem 1rem; border-radius: 22px; }
   .nav-links { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; margin-left: -.55rem; }
   .nav-links { gap: 0; font-size: max(.8rem, var(--fs-min)); }
@@ -474,7 +468,6 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
   .view-hero .portrait-wrap { order: -1; min-height: 0; justify-self: start; }
   .view-hero .portrait-frame { width: 96px; height: 120px; border-radius: 18px; }
   .view-hero .portrait-glow { width: 130px; height: 150px; }
-  .credential-card { display: none; }
   .view-hero .impact-strip { padding-block: 1rem; }
   .impact-strip strong { font-size: 1.8rem; }
   .impact-strip > div:nth-child(n + 3) { margin-top: 1rem; padding-top: 1rem; }

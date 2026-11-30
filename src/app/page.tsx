@@ -38,11 +38,6 @@ function ProjectCard({ project }: { project: Project }) {
             View repository<span className="sr-only">: {project.title}</span> <NewTabMark />
           </a>
         )}
-        {project.demo && (
-          <a className="link-pill" href={project.demo} target="_blank" rel="noopener noreferrer">
-            Live demo<span className="sr-only">: {project.title}</span> <NewTabMark />
-          </a>
-        )}
         {project.note && project.experienceId && (
           <a className="link-pill quiet-pill" href={`#${project.experienceId}`}>
             {project.note} · see role details <span aria-hidden="true">↓</span>
@@ -59,10 +54,6 @@ function Portrait() {
       <div className="portrait-glow" aria-hidden="true" />
       {/* A plain img keeps the static GitHub Pages export simple (next/image needs extra config there). */}
       <img className="portrait-frame portrait-image" src={PORTRAIT_SRC} alt="Portrait of Harsh Chauhan" width={340} height={425} />
-      <div className="credential-card">
-        <span aria-hidden="true">MS</span>
-        <div><b>Data Science</b><small>Indiana University · 3.8 GPA</small></div>
-      </div>
     </div>
   );
 }

@@ -21,7 +21,6 @@ export interface Project {
   note?: string;
   experienceId?: string;
   href?: string;
-  demo?: string;
 }
 
 // The type of each result. The tag shows on the left of the result sentence.

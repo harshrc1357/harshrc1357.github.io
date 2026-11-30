@@ -5,14 +5,14 @@ import { ArrowIcon, NewTabMark } from "./icons";
 // The link text without "https://", so the row stays short.
 const displayUrl = (url: string): string => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-type RailProps = { step: string; label: string; labelId?: string };
+type RailProps = { step: string; label: string };
 
 // The small numbered label in the left column of each row.
-function Rail({ step, label, labelId }: RailProps) {
+function Rail({ step, label }: RailProps) {
   return (
     <div className="closing-rail">
       <span className="closing-step">{step}</span>
-      {labelId ? <h2 className="closing-label" id={labelId}>{label}</h2> : <span className="closing-label">{label}</span>}
+      <span className="closing-label">{label}</span>
     </div>
   );
 }
@@ -47,7 +47,7 @@ function DegreeEntry({ item }: { item: Education }) {
 
 function EducationRow() {
   return (
-    <section className="closing-row" id="education" aria-labelledby="education-title">
+    <section className="closing-row" aria-labelledby="education-title">
       <Rail step="04" label="Education" />
       <div>
         <h2 className="edu-title" id="education-title">Where the <em>fundamentals</em> came from.</h2>
@@ -65,7 +65,7 @@ function EducationRow() {
 
 function ContactRow() {
   return (
-    <section className="closing-row" id="contact" aria-labelledby="contact-title">
+    <section className="closing-row" aria-labelledby="contact-title">
       <Rail step="05" label="Contact" />
       <div>
         <h2 className="contact-title" id="contact-title">Let&apos;s <em>talk.</em></h2>
@@ -83,13 +83,14 @@ function ContactRow() {
 }
 
 // Sections 04 (Education) and 05 (Contact) each have their own screen.
+// The nav links jump to the full screen (the view), so the id goes on the view, not on the section inside it.
 export default function ClosingSection() {
   return (
     <>
-      <div className="section view view-closing" data-stacks-on-narrow>
+      <div className="section view view-closing" id="education" data-stacks-on-narrow>
         <EducationRow />
       </div>
-      <div className="section view view-closing">
+      <div className="section view view-closing" id="contact">
         <ContactRow />
       </div>
     </>
