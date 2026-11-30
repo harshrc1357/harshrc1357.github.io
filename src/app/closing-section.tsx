@@ -1,4 +1,5 @@
 import { certifications, education, LINKS } from "./data";
+import type { Education } from "./data";
 import { ArrowIcon, NewTabMark } from "./icons";
 
 // The link text without "https://", so the row stays short.
@@ -16,24 +17,47 @@ function Rail({ step, label, labelId }: RailProps) {
   );
 }
 
+function DegreeEntry({ item }: { item: Education }) {
+  return (
+    <article className="edu-entry">
+      <div className="edu-when">
+        <p>{item.period}</p>
+        <p className="edu-gpa">GPA {item.gpa}</p>
+      </div>
+      <div>
+        <div className="edu-school">
+          {/* Empty alt text: the school name beside the picture already says what it shows. */}
+          <span className="edu-mark">
+            <img src={item.logo} alt="" width={32} height={32} />
+          </span>
+          <div>
+            <h3>{item.school}</h3>
+            <p className="edu-degree">{item.degree}</p>
+            <p className="edu-location">{item.location}</p>
+          </div>
+        </div>
+        <h4 className="edu-label">Relevant coursework</h4>
+        <ul className="edu-courses">
+          {item.coursework.map((course) => <li key={course}>{course}</li>)}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
 function EducationRow() {
   return (
     <section className="closing-row" id="education" aria-labelledby="education-title">
-      <Rail step="04" label="Education" labelId="education-title" />
-      <div className="ledger">
-        {education.map((item) => (
-          <article key={item.degree}>
-            <p className="ledger-label">{item.period}</p>
-            <h3>{item.degree}</h3>
-            <p className="ledger-meta">{item.school}</p>
-          </article>
-        ))}
-        <article>
-          <p className="ledger-label">Certifications</p>
+      <Rail step="04" label="Education" />
+      <div>
+        <h2 className="edu-title" id="education-title">Where the <em>fundamentals</em> came from.</h2>
+        {education.map((item) => <DegreeEntry item={item} key={item.school} />)}
+        <div className="edu-entry">
+          <h3 className="edu-label">Certifications</h3>
           <ul className="cert-list">
             {certifications.map((cert) => <li key={cert.name}>{cert.name} <span>· {cert.issuer}</span></li>)}
           </ul>
-        </article>
+        </div>
       </div>
     </section>
   );
@@ -58,12 +82,16 @@ function ContactRow() {
   );
 }
 
-// Sections 04 (Education) and 05 (Contact) share one screen.
+// Sections 04 (Education) and 05 (Contact) each have their own screen.
 export default function ClosingSection() {
   return (
-    <div className="section view view-closing">
-      <EducationRow />
-      <ContactRow />
-    </div>
+    <>
+      <div className="section view view-closing" data-stacks-on-narrow>
+        <EducationRow />
+      </div>
+      <div className="section view view-closing">
+        <ContactRow />
+      </div>
+    </>
   );
 }

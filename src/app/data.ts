@@ -251,9 +251,56 @@ export const experiences: Experience[] = [
   },
 ];
 
-export const education = [
-  { period: "2023 – 2025", degree: "Master of Science, Data Science", school: "Indiana University · GPA 3.8 / 4.0" },
-  { period: "2019 – 2023", degree: "Bachelor of Information Technology", school: "University of Mumbai · GPA 3.8 / 4.0" },
+export interface Education {
+  period: string;
+  gpa: string;
+  // The picture in the white square beside the school name.
+  logo: string;
+  school: string;
+  degree: string;
+  location: string;
+  coursework: string[];
+}
+
+export const education: Education[] = [
+  {
+    period: "Aug 2023 – May 2025",
+    gpa: "3.8 / 4.0",
+    logo: "/iu-trident.svg",
+    school: "Indiana University",
+    degree: "M.S. in Data Science",
+    location: "Indiana, United States",
+    coursework: [
+      "Applied Machine Learning",
+      "Data Mining",
+      "Big Data Applications",
+      "Applied Database Technologies",
+      "Image Processing for Medical Applications",
+      "Introduction to Statistics",
+      "Information Visualization",
+      "Social Media Informatics",
+    ],
+  },
+  {
+    period: "Aug 2019 – May 2023",
+    gpa: "3.8 / 4.0",
+    logo: "/rajabai-clock-tower.svg",
+    school: "University of Mumbai",
+    degree: "B.E. in Information Technology",
+    location: "Maharashtra, India",
+    coursework: [
+      "Artificial Intelligence and Data Science I & II",
+      "Information Retrieval Systems",
+      "Data Mining and Business Intelligence",
+      "Big Data Analytics",
+      "Data Structures and Analysis",
+      "Database Management Systems",
+      "Cloud Computing",
+      "Software Engineering",
+      "Software Testing and Quality Assurance",
+      "DevOps",
+    ],
+  },
 ];
 
 export const certifications = [

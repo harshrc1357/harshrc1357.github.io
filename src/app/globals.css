@@ -264,13 +264,25 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
 .closing-rail .closing-label { margin: 0; color: var(--violet); font: 500 max(var(--fs-label), var(--fs-min)) var(--mono); letter-spacing: .2em; text-transform: uppercase; }
 #contact .closing-label { color: var(--cyan); }
 
-/* Education: two degrees and the certifications in three columns */
-.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.25rem; border-block: 1px solid var(--line); }
-.ledger article { padding-right: 1.5rem; }
-.ledger article + article { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-.ledger-label { margin: 0 0 .75rem; color: var(--meta); font: 500 max(var(--fs-label), var(--fs-min)) var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.ledger h3 { margin: 0 0 .35rem; font-size: 1.05rem; letter-spacing: -.02em; }
-.ledger-meta { margin: 0; color: var(--muted); font-size: max(var(--fs-small), var(--fs-min)); line-height: 1.5; }
+/* Education: one row for each degree (dates and GPA, then school and coursework), then the certifications */
+.view .edu-title { margin: 0 0 .75rem; font-weight: 500; }
+.edu-entry { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding-block: 1.25rem; }
+.edu-entry + .edu-entry { border-top: 1px solid var(--line); }
+.edu-when { color: var(--meta); font: 500 max(var(--fs-label), var(--fs-min))/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.edu-when p { margin: 0 0 .5rem; }
+.edu-when .edu-gpa { color: var(--violet); }
+.edu-school { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: .9rem; }
+.edu-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: #fff; }
+.edu-mark img { width: 32px; height: 32px; object-fit: contain; }
+.edu-school h3 { margin: 0 0 .2rem; font-size: 1.2rem; letter-spacing: -.02em; }
+.edu-degree, .edu-location { margin: 0; font-size: max(var(--fs-small), var(--fs-min)); line-height: 1.55; }
+.edu-degree { color: var(--body); }
+.edu-location { color: var(--meta); }
+.edu-label { margin: 0; color: var(--meta); font: 500 max(var(--fs-label), var(--fs-min))/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+/* Coursework sits in line with the school name (40px mark + 1rem gap) */
+.edu-school ~ .edu-label, .edu-courses { margin-left: calc(40px + 1rem); }
+.edu-courses { list-style: none; padding: 0; margin-block: .6rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.edu-courses li { padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, .04); color: #c3c8d6; font: max(var(--fs-label), var(--fs-min))/1.4 var(--mono); }
 .cert-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; font-size: max(var(--fs-small), var(--fs-min)); font-weight: 600; }
 .cert-list span { color: var(--meta); font-weight: 500; }
 
@@ -316,8 +328,8 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
 .view-hero .portrait-glow { width: 350px; height: 420px; }
 .view-hero .impact-strip { padding-block: 1.25rem; }
 
-/* 04 + 05: education and contact share one view */
-.view-closing { gap: clamp(2rem, 6vh, 3.5rem); padding-block: var(--view-gap); border-top: 1px solid var(--line); }
+/* 04 and 05: education and contact each have their own view */
+.view-closing { padding-block: var(--view-gap); border-top: 1px solid var(--line); }
 
 /* Laptop and desktop: compact sizes so each section fits one screen */
 @media (min-width: 1001px) {
@@ -422,12 +434,13 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
   .stage-card p { min-height: 0; }
   .skill-band { grid-template-columns: 1fr; justify-content: normal; margin-top: 0; }
 
-  /* Phones and tablets: the label sits above its content, and the education columns stack */
+  /* Phones and tablets: the label sits above its content, and the dates sit above each school */
   .closing-row { grid-template-columns: 1fr; gap: .75rem; }
   .closing-rail { flex-direction: row; gap: .75rem; padding-top: 0; }
-  .ledger { grid-template-columns: 1fr; padding-block: 0; }
-  .ledger article, .ledger article + article { padding: .9rem 0; border-left: 0; }
-  .ledger article + article { border-top: 1px solid var(--line); }
+  .edu-entry { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding-block: 1rem; }
+  .edu-when { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .edu-when p { margin: 0; }
+  .edu-school ~ .edu-label, .edu-courses { margin-left: 0; }
   .contact-facts { grid-template-columns: repeat(2, max-content); justify-content: start; gap: 1rem 2.5rem; }
 }
 
@@ -444,7 +457,9 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
   .nav { flex-wrap: wrap; row-gap: .25rem; padding: .45rem .45rem .45rem 1rem; border-radius: 22px; }
   .nav-links { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; margin-left: -.55rem; }
   .nav-links { gap: 0; font-size: max(.8rem, var(--fs-min)); }
-  .nav-links a { padding: 0 .5rem; }
+  /* Six links do not fit a phone. The name at the top already links home, so the Home link hides here. */
+  .nav-links a[href="#top"] { display: none; }
+  .nav-links a { padding: 0 .35rem; }
   .impact-strip { grid-template-columns: 1fr 1fr; }
   .impact-strip > div { padding: 0 0 0 1.25rem; border-left: 1px solid var(--line); }
   .impact-strip > div:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -507,8 +522,6 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
 
   .role-meta::after { height: 12px; margin-top: .3rem; }
   .role-card { padding: 1.1rem 1rem 1rem; }
-
-  .ledger article, .ledger article + article { padding: .6rem 0; }
   .contact-lead { font-size: max(var(--fs-body), var(--fs-min)); margin-bottom: 1rem; }
   .contact-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1rem; }
   .contact-facts dd { white-space: normal; overflow-wrap: anywhere; }
@@ -524,11 +537,11 @@ button.result-row[aria-expanded="true"]::after { content: "\2212"; }
   .pipeline-pulse { display: none; }
 }
 
-/* Narrowest phones: brand and résumé share one row, and all five nav links fit */
+/* Narrowest phones: brand and résumé share one row, and all the nav links fit */
 @media (max-width: 360px) {
   .nav { column-gap: .5rem; padding-inline: .75rem .4rem; }
   .brand { font-size: .875rem; }
   .nav-cta { padding: 0 .75rem; }
-  .nav-links { margin-left: -.25rem; font-size: .75rem; }
-  .nav-links a { padding: 0 .25rem; }
+  .nav-links { margin-left: -.15rem; font-size: .75rem; }
+  .nav-links a { padding: 0 .15rem; }
 }

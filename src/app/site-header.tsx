@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -19,7 +20,7 @@ function currentSectionId(): string {
   let current: string = NAV_ITEMS[0].id;
   for (const item of NAV_ITEMS) {
     const target = document.getElementById(item.id);
-    // Education and contact share one view, so the position comes from the view, not from the section inside it.
+    // Education and contact sit inside a view wrapper, so the position comes from the view, not from the section inside it.
     const view = target?.closest(".view") ?? target;
     if (view && view.getBoundingClientRect().top <= window.innerHeight * ACTIVE_LINE) current = item.id;
   }

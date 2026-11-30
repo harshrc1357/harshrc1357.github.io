@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original drawing of the Rajabai Clock Tower, made for this site. It is not the university's logo. -->
+<!-- Solid shapes with large white openings, so the tower stays clear at about 32px. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64">
+  <g fill="#141a33">
+    <!-- Finial, spire, and the two small side spires -->
+    <path d="M27 0h2v6h-2zM28 4l7 15H21zM19 11l3 8h-6zM37 11l3 8h-6z"/>
+    <!-- Clock stage and its two ledges -->
+    <path d="M17 19h22v16H17zM14 18h28v3H14zM14 34h28v4H14z"/>
+    <!-- Shaft -->
+    <path d="M19 38h18v22H19z"/>
+    <!-- Side wings with pointed roofs -->
+    <path d="M5 46l7-7 7 7v14H5zM37 46l7-7 7 7v14H37z"/>
+    <!-- Ground -->
+    <path d="M2 59h52v5H2z"/>
+  </g>
+  <g fill="#fff">
+    <!-- Clock face -->
+    <circle cx="28" cy="27.500" r="5.500"/>
+    <!-- Arched windows and door -->
+    <path d="M22 49v-5a2.500 2.500 0 0 1 5 0v5zM29 49v-5a2.500 2.500 0 0 1 5 0v5zM24 59v-4a4 4 0 0 1 8 0v4z"/>
+    <path d="M9 55v-6a3 3 0 0 1 6 0v6zM41 55v-6a3 3 0 0 1 6 0v6z"/>
+  </g>
+  <!-- Clock hands -->
+  <path d="M28 24v3.500h2.800" fill="none" stroke="#141a33" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
